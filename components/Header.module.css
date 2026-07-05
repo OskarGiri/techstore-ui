@@ -1,0 +1,162 @@
+.header {
+  background: var(--pc-surface-low);
+  border-bottom: 1px solid var(--pc-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  color: var(--pc-fg);
+  font-family: var(--pc-font-body);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 32px;
+  height: 60px;
+}
+
+.logo {
+  font-family: var(--pc-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  flex: none;
+  color: var(--pc-fg);
+}
+
+.searchForm {
+  flex: 1;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pc-surface-inset);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius);
+  padding: 0 12px;
+  height: 34px;
+}
+
+.searchForm:focus-within {
+  border-color: var(--pc-accent);
+}
+
+.searchIcon {
+  flex: none;
+  color: var(--pc-faint);
+}
+
+.searchInput {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--pc-fg);
+  font-family: var(--pc-font-body);
+  font-size: 13px;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.modelChip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--pc-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  background: var(--pc-accent-bg);
+  color: var(--pc-accent);
+  border: 1px solid var(--pc-accent-border);
+  border-radius: var(--pc-radius);
+  padding: 6px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+
+.modelDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pc-accent);
+  flex: none;
+}
+
+.modelClose {
+  color: var(--pc-accent);
+  opacity: 0.6;
+}
+
+.iconButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--pc-radius);
+  color: var(--pc-muted);
+  cursor: pointer;
+  flex: none;
+  border: none;
+  background: none;
+}
+
+.iconButton:hover {
+  background: var(--pc-surface-high);
+  color: var(--pc-fg);
+}
+
+.userChip {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: none;
+  flex: none;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--pc-radius);
+  background: var(--pc-accent);
+  color: var(--pc-accent-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pc-font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cartBadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: var(--pc-accent);
+  color: var(--pc-accent-fg);
+  font-family: var(--pc-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: var(--pc-radius);
+  min-width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
