@@ -1,0 +1,102 @@
+.card {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--pc-accent-border);
+}
+
+.body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.name {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--pc-fg);
+}
+
+.metaRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.conditionTag {
+  font-family: var(--pc-font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.conditionNew {
+  color: var(--pc-success);
+  border-color: var(--pc-success-border);
+  background: var(--pc-success-bg);
+}
+
+.conditionRefurbished {
+  color: var(--pc-accent);
+  border-color: var(--pc-accent-border);
+  background: var(--pc-accent-bg);
+}
+
+.conditionUsed {
+  color: var(--pc-warning);
+  border-color: var(--pc-warning-border);
+  background: var(--pc-warning-bg);
+}
+
+.sku {
+  font-family: var(--pc-font-mono);
+  font-size: 11px;
+  color: var(--pc-faint);
+}
+
+.priceRow {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-family: var(--pc-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pc-fg);
+}
+
+.stock {
+  font-size: 12px;
+  color: var(--pc-faint);
+}
+
+.fitsRibbon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--pc-font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  background: var(--pc-success-bg);
+  border: 1px solid var(--pc-success-border);
+  color: var(--pc-success);
+  padding: 3px 9px;
+}
