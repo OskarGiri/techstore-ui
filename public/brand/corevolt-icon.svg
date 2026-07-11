@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="CoreVolt">
+  <title>CoreVolt</title>
+  <defs>
+    <linearGradient id="cvIconGrad" x1="5" y1="5" x2="43" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" class="cvS0" />
+      <stop offset="1" class="cvS1" />
+    </linearGradient>
+  </defs>
+  <style>
+    /* Dark-first (the app's default surface is #121317); flips on light UAs. */
+    .cvS0 { stop-color: #4b8eff; }
+    .cvS1 { stop-color: #a855f7; }
+    .cvTrace { stroke: #adc6ff; }
+    @media (prefers-color-scheme: light) {
+      .cvS0 { stop-color: #2563eb; }
+      .cvS1 { stop-color: #7c3aed; }
+      .cvTrace { stroke: #2563eb; }
+    }
+  </style>
+
+  <!-- solder pins -->
+  <g fill="url(#cvIconGrad)">
+    <rect x="19" y="5" width="4" height="8" />
+    <rect x="27" y="5" width="4" height="8" />
+    <rect x="19" y="35" width="4" height="8" />
+    <rect x="27" y="35" width="4" height="8" />
+    <rect x="5" y="19" width="8" height="4" />
+    <rect x="5" y="27" width="8" height="4" />
+    <rect x="35" y="19" width="8" height="4" />
+    <rect x="35" y="27" width="8" height="4" />
+  </g>
+
+  <!-- die, with an orientation notch cut from the top-left corner -->
+  <path d="M18.5 13.5 H34.5 V34.5 H13.5 V18.5 Z"
+        fill="none" stroke="url(#cvIconGrad)" stroke-width="3" stroke-linejoin="miter" />
+
+  <!-- voltage trace converging on the core -->
+  <path class="cvTrace" d="M18.5 18 L24 29 L29.5 18"
+        fill="none" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt" />
+</svg>

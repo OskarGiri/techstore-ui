@@ -1,0 +1,10 @@
+.bar {
+  background: var(--pc-surface-low);
+  border-bottom: 1px solid var(--pc-border);
+  color: var(--pc-muted);
+  text-align: center;
+  font-family: var(--pc-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 9px 16px;
+}
