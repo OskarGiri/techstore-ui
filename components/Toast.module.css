@@ -1,0 +1,82 @@
+.stack {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow-lg);
+  padding: 13px 14px;
+  font-size: 13.5px;
+  color: var(--admin-fg);
+  animation: admin-toast-in 0.18s ease-out;
+}
+
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconSuccess {
+  background: var(--admin-success-bg);
+  color: var(--admin-success-fg);
+}
+
+.iconError {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger-fg);
+}
+
+.iconInfo {
+  background: var(--admin-info-bg);
+  color: var(--admin-info-fg);
+}
+
+.message {
+  flex: 1;
+  line-height: 1.4;
+  padding-top: 2px;
+}
+
+.close {
+  border: none;
+  background: none;
+  color: var(--admin-faint);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.close:hover {
+  background: var(--admin-bg);
+  color: var(--admin-fg);
+}

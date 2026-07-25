@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 48" width="188" height="48" role="img" aria-label="CoreVolt">
+  <title>CoreVolt</title>
+  <defs>
+    <linearGradient id="cvFullGrad" x1="5" y1="5" x2="43" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" class="cvS0" />
+      <stop offset="1" class="cvS1" />
+    </linearGradient>
+    <linearGradient id="cvFullTextGrad" x1="120" y1="12" x2="185" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" class="cvS0" />
+      <stop offset="1" class="cvS1" />
+    </linearGradient>
+  </defs>
+  <style>
+    .cvS0 { stop-color: #4b8eff; }
+    .cvS1 { stop-color: #a855f7; }
+    .cvTrace { stroke: #adc6ff; }
+    .cvWord { fill: #e3e2e7; }
+    @media (prefers-color-scheme: light) {
+      .cvS0 { stop-color: #2563eb; }
+      .cvS1 { stop-color: #7c3aed; }
+      .cvTrace { stroke: #2563eb; }
+      .cvWord { fill: #121317; }
+    }
+  </style>
+
+  <g fill="url(#cvFullGrad)">
+    <rect x="19" y="5" width="4" height="8" />
+    <rect x="27" y="5" width="4" height="8" />
+    <rect x="19" y="35" width="4" height="8" />
+    <rect x="27" y="35" width="4" height="8" />
+    <rect x="5" y="19" width="8" height="4" />
+    <rect x="5" y="27" width="8" height="4" />
+    <rect x="35" y="19" width="8" height="4" />
+    <rect x="35" y="27" width="8" height="4" />
+  </g>
+  <path d="M18.5 13.5 H34.5 V34.5 H13.5 V18.5 Z"
+        fill="none" stroke="url(#cvFullGrad)" stroke-width="3" stroke-linejoin="miter" />
+  <path class="cvTrace" d="M18.5 18 L24 29 L29.5 18"
+        fill="none" stroke-width="3" stroke-linejoin="miter" />
+
+  <!-- Wordmark stays live text: it picks up Geist/Inter where they're loaded and
+       degrades to the platform grotesque elsewhere. For fixed-metric use (print,
+       partner decks) outline it in a vector editor first. -->
+  <text x="60" y="33"
+        font-family="Geist, Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="27" font-weight="700" letter-spacing="-0.6">
+    <tspan class="cvWord">Core</tspan><tspan fill="url(#cvFullTextGrad)">Volt</tspan>
+  </text>
+</svg>

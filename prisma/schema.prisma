@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String               @id @default(cuid())
+  name         String
+  email        String               @unique
+  passwordHash String
+  role         String               @default("user") // "user" | "admin"
+  isBlocked    Boolean              @default(false)
+  createdAt    DateTime             @default(now())
+  orders       Order[]
+  resetTokens  PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id         String           @id @default(cuid())
+  slug       String           @unique
+  name       String
+  sku        String
+  category   String
+  imageLabel String
+  imageUrl   String?
+  tagline    String
+  capacity   String?
+  voltage    String?
+  replaces   String?
+  alsoFits   String?
+  includes   String?
+  isActive   Boolean          @default(true)
+  createdAt  DateTime         @default(now())
+  variants   ProductVariant[]
+  cartItems  CartItem[]
+}
+
+model ProductVariant {
+  id           String      @id @default(cuid())
+  productId    String
+  product      Product     @relation(fields: [productId], references: [id])
+  condition    String
+  price        Int
+  stockLabel   String
+  warrantyText String
+  isDefault    Boolean     @default(false)
+  cartItems    CartItem[]
+  orderItems   OrderItem[]
+
+  @@unique([productId, condition])
+}
+
+model CartItem {
+  id           String         @id @default(cuid())
+  sessionToken String
+  productId    String
+  product      Product        @relation(fields: [productId], references: [id])
+  variantId    String
+  variant      ProductVariant @relation(fields: [variantId], references: [id])
+  createdAt    DateTime       @default(now())
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  userId          String
+  user            User        @relation(fields: [userId], references: [id])
+  subtotal        Int
+  shipping        Int
+  total           Int
+  email           String
+  shippingName    String
+  shippingAddress String
+  shippingCity    String
+  shippingState   String
+  shippingZip     String
+  paymentMethod   String      @default("esewa")
+  status          String      @default("pending") // pending | paid | shipped | delivered | cancelled
+  transactionId   String? // gateway reference (e.g. eSewa) once paid
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id          String          @id @default(cuid())
+  orderId     String
+  order       Order           @relation(fields: [orderId], references: [id])
+  productName String
+  condition   String
+  price       Int
+  variantId   String?
+  variant     ProductVariant? @relation(fields: [variantId], references: [id])
+}

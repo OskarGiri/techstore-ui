@@ -1,0 +1,184 @@
+:root {
+  --bg: #f6f6f7;
+  --fg: #1a1a1c;
+  --muted: #55555c;
+  --faint: #9a9aa0;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --accent: oklch(55% 0.17 255);
+  --accent-hover: oklch(48% 0.17 255);
+  --accent-bg: oklch(96% 0.02 255);
+  --accent-border: oklch(88% 0.05 255);
+  --accent-fg: oklch(45% 0.15 255);
+
+  /* Admin design system — semantic colors (blue/green/orange/red) */
+  --admin-bg: oklch(97% 0.004 255);
+  --admin-surface: #ffffff;
+  --admin-border: oklch(91% 0.006 255);
+  --admin-fg: oklch(22% 0.01 255);
+  --admin-muted: oklch(48% 0.015 255);
+  --admin-faint: oklch(65% 0.01 255);
+
+  --admin-primary: oklch(55% 0.19 255);
+  --admin-primary-hover: oklch(48% 0.19 255);
+  --admin-primary-bg: oklch(95% 0.03 255);
+  --admin-primary-fg: oklch(45% 0.17 255);
+
+  --admin-success: oklch(58% 0.15 150);
+  --admin-success-bg: oklch(95% 0.04 150);
+  --admin-success-fg: oklch(40% 0.13 150);
+
+  --admin-warning: oklch(68% 0.15 65);
+  --admin-warning-bg: oklch(95% 0.05 80);
+  --admin-warning-fg: oklch(45% 0.12 60);
+
+  --admin-danger: oklch(58% 0.19 25);
+  --admin-danger-hover: oklch(51% 0.19 25);
+  --admin-danger-bg: oklch(95% 0.04 25);
+  --admin-danger-fg: oklch(45% 0.17 25);
+
+  --admin-info: oklch(58% 0.13 255);
+  --admin-info-bg: oklch(94% 0.04 255);
+  --admin-info-fg: oklch(42% 0.12 255);
+
+  --admin-radius-sm: 8px;
+  --admin-radius: 12px;
+  --admin-radius-lg: 18px;
+  --admin-shadow-sm: 0 1px 2px rgba(20, 20, 30, 0.04);
+  --admin-shadow: 0 4px 16px rgba(20, 20, 30, 0.06), 0 1px 2px rgba(20, 20, 30, 0.04);
+  --admin-shadow-lg: 0 12px 32px rgba(20, 20, 30, 0.12), 0 2px 6px rgba(20, 20, 30, 0.06);
+  --admin-space-1: 4px;
+  --admin-space-2: 8px;
+  --admin-space-3: 12px;
+  --admin-space-4: 16px;
+  --admin-space-5: 20px;
+  --admin-space-6: 24px;
+  --admin-space-8: 32px;
+  --admin-sidebar-w: 248px;
+  --admin-sidebar-w-collapsed: 76px;
+  --admin-topbar-h: 64px;
+
+  /* =======================================================================
+     Precision Core — storefront design system (see DESIGN.md).
+     Scoped under --pc-* so it doesn't collide with the legacy light tokens
+     above (still used by not-yet-redesigned pages: cart, login/signup)
+     or the --admin-* tokens used by the admin panel.
+     ======================================================================= */
+  --pc-bg: #121317;
+  --pc-surface: #1e1f23;
+  --pc-surface-low: #1a1b1f;
+  --pc-surface-high: #292a2e;
+  --pc-surface-inset: #0d0e12;
+  --pc-border: #33353b;
+  --pc-border-strong: #414755;
+  --pc-outline: #8b90a0;
+  --pc-fg: #e3e2e7;
+  --pc-muted: #c1c6d7;
+  --pc-faint: #8b90a0;
+
+  --pc-accent: #adc6ff;
+  --pc-accent-hover: #c3d4ff;
+  --pc-accent-strong: #4b8eff;
+  --pc-accent-fg: #002e69;
+  --pc-accent-bg: rgba(173, 198, 255, 0.12);
+  --pc-accent-border: rgba(173, 198, 255, 0.35);
+
+  --pc-success: #2ff801;
+  --pc-success-bg: rgba(47, 248, 1, 0.08);
+  --pc-success-border: rgba(47, 248, 1, 0.35);
+
+  --pc-danger: #ffb4ab;
+  --pc-danger-bg: rgba(255, 180, 171, 0.1);
+  --pc-danger-border: rgba(255, 180, 171, 0.35);
+
+  /* Amber isn't specified in DESIGN.md's token list — derived from the
+     brand's "Amber is used for low-stock warnings" guidance in the Colors
+     section, kept in the same saturation family as success/danger. */
+  --pc-warning: #f2c14e;
+  --pc-warning-bg: rgba(242, 193, 78, 0.1);
+  --pc-warning-border: rgba(242, 193, 78, 0.35);
+
+  --pc-font-display: var(--font-geist), "Geist", ui-sans-serif, sans-serif;
+  --pc-font-body: var(--font-inter), "Inter", ui-sans-serif, sans-serif;
+  --pc-font-mono: var(--font-jbmono), "JetBrains Mono", ui-monospace, monospace;
+
+  --pc-radius: 0px;
+
+  --pc-space-1: 4px;
+  --pc-space-2: 8px;
+  --pc-space-3: 12px;
+  --pc-space-4: 16px;
+  --pc-space-6: 24px;
+  --pc-space-8: 32px;
+  --pc-space-12: 48px;
+  --pc-gutter: 16px;
+  --pc-margin-desktop: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --admin-bg: oklch(18% 0.006 255);
+    --admin-surface: oklch(22% 0.008 255);
+    --admin-border: oklch(30% 0.01 255);
+    --admin-fg: oklch(95% 0.004 255);
+    --admin-muted: oklch(72% 0.01 255);
+    --admin-faint: oklch(55% 0.01 255);
+    --admin-primary-bg: oklch(28% 0.06 255);
+    --admin-success-bg: oklch(27% 0.07 150);
+    --admin-warning-bg: oklch(27% 0.07 80);
+    --admin-danger-bg: oklch(28% 0.08 25);
+    --admin-info-bg: oklch(27% 0.06 255);
+    --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --admin-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --admin-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.24);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+/* min-height, not height: the body is a flex column, and a fixed 100% height
+   clamps it to the viewport so any page taller than the fold spills outside the
+   body box — leaving the page background showing under the real content. */
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input::placeholder {
+  color: var(--faint);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Visible keyboard focus everywhere (Nielsen's "visibility of system status" +
+   WCAG 2.4.7) without adding a ring on mouse clicks, which :focus-visible
+   already handles natively. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--pc-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,107 @@
+.footer {
+  background: var(--pc-bg);
+  border-top: 1px solid var(--pc-border);
+  margin-top: auto;
+  color: var(--pc-muted);
+  font-family: var(--pc-font-body);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px 40px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.logo {
+  font-family: var(--pc-font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--pc-fg);
+}
+
+.tagline {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-width: 260px;
+}
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  font-family: var(--pc-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--pc-faint);
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius);
+  padding: 5px 12px;
+  margin-top: 6px;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pc-success);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.colTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pc-fg);
+  margin-bottom: 4px;
+}
+
+.colLink,
+.colLinkStatic {
+  font-size: 13.5px;
+  color: var(--pc-muted);
+  cursor: pointer;
+  width: fit-content;
+}
+
+.colLink:hover {
+  color: var(--pc-fg);
+}
+
+.bottomBar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  border-top: 1px solid var(--pc-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--pc-faint);
+}
+
+.bottomIcons {
+  display: flex;
+  gap: 14px;
+  color: var(--pc-faint);
+}
+
+@media (max-width: 720px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,146 @@
+.main {
+  flex: 1;
+  width: 100%;
+  padding: 48px 32px 80px;
+  box-sizing: border-box;
+  background: var(--pc-bg);
+  color: var(--pc-fg);
+  font-family: var(--pc-font-body);
+}
+
+.title {
+  max-width: 960px;
+  margin: 0 auto 32px;
+  font-family: var(--pc-font-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.layout {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.formCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pc-fg);
+}
+
+.row3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.summaryPanel {
+  background: var(--pc-surface);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 88px;
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--pc-muted);
+  gap: 12px;
+}
+
+.summaryLine span:last-child {
+  font-weight: 600;
+  color: var(--pc-fg);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14.5px;
+  color: var(--pc-muted);
+  border-top: 1px solid var(--pc-border);
+  padding-top: 12px;
+}
+
+.summaryTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--pc-fg);
+}
+
+.footnote {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--pc-faint);
+}
+
+.error {
+  background: var(--pc-danger-bg);
+  border: 1px solid var(--pc-danger-border);
+  color: var(--pc-danger);
+  border-radius: var(--pc-radius);
+  padding: 11px 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.paymentOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paymentOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--pc-border-strong);
+  border-radius: var(--pc-radius);
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--pc-fg);
+  cursor: pointer;
+}
+
+.paymentOptionActive {
+  border-color: var(--pc-accent);
+  background: var(--pc-accent-bg);
+}
+
+.codNote {
+  text-align: left;
+}
