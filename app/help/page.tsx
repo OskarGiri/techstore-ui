@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONDITIONS, CONDITION_WARRANTY, type Condition } from "@/lib/categories";
 import styles from "@/components/Help.module.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,20 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: "compatibility", label: "Will it fit?" },
+  { id: "conditions", label: "Conditions & warranty" },
 ];
+
+const CONDITION_BADGE: Record<Condition, string> = {
+  New: styles.badgeNew,
+  Refurbished: styles.badgeRefurb,
+  Used: styles.badgeUsed,
+};
+
+const CONDITION_BLURB: Record<Condition, string> = {
+  New: "Sealed stock, never installed. Sold in original packaging where the manufacturer supplies it.",
+  Refurbished: "Tested and reconditioned. Batteries in this tier hold at least 90% of their rated capacity.",
+  Used: "Working pulls from serviceable machines. Cosmetic marks are normal; function is tested before listing.",
+};
 
 export default function HelpPage() {
   return (
@@ -80,6 +94,54 @@ export default function HelpPage() {
               <span className={styles.calloutTitle}>Fit guarantee</span>
               If a part we confirmed as compatible does not fit your machine, return it within 30 days and we cover the
               return shipping. Tell us your model when you order so we can check it against the listing.
+            </div>
+          </section>
+
+          {/* ------------------------------------------------------- conditions */}
+          <section id="conditions" className={styles.section}>
+            <h2 className={styles.sectionTitle}>Conditions &amp; warranty</h2>
+            <p className={styles.sectionSub}>
+              Most parts are sold in three tiers. The tier sets the price and the warranty.
+            </p>
+
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Condition</th>
+                    <th>What it means</th>
+                    <th>Warranty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CONDITIONS.map((c) => (
+                    <tr key={c}>
+                      <td className={styles.tdStrong}>
+                        <span className={`${styles.badge} ${CONDITION_BADGE[c]}`}>{c}</span>
+                      </td>
+                      <td>{CONDITION_BLURB[c]}</td>
+                      <td className={styles.tdStrong}>{CONDITION_WARRANTY[c]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>How do I make a warranty claim?</p>
+              <p className={styles.answer}>
+                Contact us with your order number and a short description of the fault. Warranty covers failure in
+                normal use. It does not cover physical damage, liquid damage, or damage caused during installation.
+              </p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Are refurbished batteries safe?</p>
+              <p className={styles.answer}>
+                Cells are tested for capacity and charge behaviour before listing, and anything below the stated health
+                threshold is not sold. If a battery swells, stop using it immediately and contact us — that is a
+                warranty case regardless of tier.
+              </p>
             </div>
           </section>
 

@@ -103,6 +103,11 @@
   gap: 20px;
 }
 
+/* Tables scroll inside their own box on narrow screens rather than widening the page. */
+.tableWrap {
+  overflow-x: auto;
+}
+
 .section {
   border: 1px solid var(--pc-border);
   border-radius: var(--pc-radius);
@@ -166,6 +171,69 @@
 .mono {
   font-family: var(--pc-font-mono);
   font-size: 12.5px;
+}
+
+.table {
+  width: 100%;
+  min-width: 380px;
+  border-collapse: collapse;
+  margin-top: 4px;
+  font-size: 13.5px;
+}
+
+.table th {
+  text-align: left;
+  font-family: var(--pc-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pc-faint);
+  font-weight: 400;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--pc-border-strong);
+}
+
+.table td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--pc-border);
+  color: var(--pc-muted);
+  vertical-align: top;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.tdStrong {
+  color: var(--pc-fg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--pc-font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--pc-radius);
+}
+
+.badgeNew {
+  background: var(--pc-success-bg);
+  color: var(--pc-success);
+  border: 1px solid var(--pc-success-border);
+}
+
+.badgeRefurb {
+  background: var(--pc-accent-bg);
+  color: var(--pc-accent);
+  border: 1px solid var(--pc-accent-border);
+}
+
+.badgeUsed {
+  background: var(--pc-warning-bg);
+  color: var(--pc-warning);
+  border: 1px solid var(--pc-warning-border);
 }
 
 .callout {
