@@ -15,6 +15,7 @@ const SECTIONS = [
   { id: "conditions", label: "Conditions & warranty" },
   { id: "delivery", label: "Delivery" },
   { id: "returns", label: "Returns" },
+  { id: "payments", label: "Payment" },
 ];
 
 const CONDITION_BADGE: Record<Condition, string> = {
@@ -230,6 +231,42 @@ export default function HelpPage() {
               <p className={styles.answer}>
                 We do, if the part was faulty, incorrectly described, or confirmed compatible and did not fit. For a
                 change of mind, return shipping is yours.
+              </p>
+            </div>
+          </section>
+
+          {/* ---------------------------------------------------------- payment */}
+          <section id="payments" className={styles.section}>
+            <h2 className={styles.sectionTitle}>Payment</h2>
+            <p className={styles.sectionSub}>What you can pay with, and what happens when it goes wrong.</p>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Which methods can I use?</p>
+              <p className={styles.answer}>
+                <strong>eSewa</strong> — you are taken to eSewa to authorise the payment and returned here once it
+                completes. <strong>Cash on delivery</strong> — pay the courier when the parcel arrives; have the exact
+                amount ready.
+              </p>
+              <p className={styles.answer}>
+                Fonepay is listed at checkout but is not enabled yet. Please choose eSewa or cash on delivery.
+              </p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>My payment failed. Have I lost the order?</p>
+              <p className={styles.answer}>
+                No. The order is saved with the status <span className={styles.mono}>pending</span> and nothing is
+                charged. Open the order from the link in the confirmation screen and choose{" "}
+                <strong>Retry payment</strong>. We only mark an order paid after eSewa independently confirms the
+                transaction, so a failed or cancelled payment can never leave you charged for an unconfirmed order.
+              </p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Do you store my card or wallet details?</p>
+              <p className={styles.answer}>
+                No. Payment is authorised on eSewa&rsquo;s own pages. We receive only a transaction reference, which is
+                shown on your order so you can match it against your eSewa statement.
               </p>
             </div>
           </section>
