@@ -14,6 +14,7 @@ const SECTIONS = [
   { id: "compatibility", label: "Will it fit?" },
   { id: "conditions", label: "Conditions & warranty" },
   { id: "delivery", label: "Delivery" },
+  { id: "returns", label: "Returns" },
 ];
 
 const CONDITION_BADGE: Record<Condition, string> = {
@@ -197,6 +198,38 @@ export default function HelpPage() {
                   cart
                 </Link>{" "}
                 is the figure you pay — nothing is added later at checkout.
+              </p>
+            </div>
+          </section>
+
+          {/* ---------------------------------------------------------- returns */}
+          <section id="returns" className={styles.section}>
+            <h2 className={styles.sectionTitle}>Returns</h2>
+            <p className={styles.sectionSub}>30 days on every part.</p>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>How do I return something?</p>
+              <ol className={styles.steps}>
+                <li>Contact us within 30 days of delivery with your order number.</li>
+                <li>Repack the part with everything it arrived with, including any tools or install guide.</li>
+                <li>We confirm the return address and, where the return is our error, arrange collection.</li>
+                <li>Refunds are issued to the original payment method once the part has been inspected.</li>
+              </ol>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>What cannot be returned?</p>
+              <p className={styles.answer}>
+                Parts damaged during installation, parts with removed or defaced serial labels, and consumables such as
+                thermal paste once opened.
+              </p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Who pays return shipping?</p>
+              <p className={styles.answer}>
+                We do, if the part was faulty, incorrectly described, or confirmed compatible and did not fit. For a
+                change of mind, return shipping is yours.
               </p>
             </div>
           </section>
