@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONDITIONS, CONDITION_WARRANTY, type Condition } from "@/lib/categories";
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/lib/shipping";
+import { formatNPR } from "@/lib/currency";
 import styles from "@/components/Help.module.css";
 
 export const metadata: Metadata = {
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 const SECTIONS = [
   { id: "compatibility", label: "Will it fit?" },
   { id: "conditions", label: "Conditions & warranty" },
+  { id: "delivery", label: "Delivery" },
 ];
 
 const CONDITION_BADGE: Record<Condition, string> = {
@@ -141,6 +144,59 @@ export default function HelpPage() {
                 Cells are tested for capacity and charge behaviour before listing, and anything below the stated health
                 threshold is not sold. If a battery swells, stop using it immediately and contact us — that is a
                 warranty case regardless of tier.
+              </p>
+            </div>
+          </section>
+
+          {/* --------------------------------------------------------- delivery */}
+          <section id="delivery" className={styles.section}>
+            <h2 className={styles.sectionTitle}>Delivery</h2>
+            <p className={styles.sectionSub}>Shipping inside Nepal.</p>
+
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Order value</th>
+                    <th>Shipping</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdStrong}>{formatNPR(FREE_SHIPPING_THRESHOLD)} and above</td>
+                    <td>Free</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdStrong}>Below {formatNPR(FREE_SHIPPING_THRESHOLD)}</td>
+                    <td>{formatNPR(SHIPPING_FEE)} flat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>When will my order be dispatched?</p>
+              <p className={styles.answer}>
+                Orders confirmed before the end of the working day are dispatched the next working day. Inside the
+                Kathmandu valley delivery is usually one to two days after dispatch; elsewhere in Nepal allow three to
+                five.
+              </p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Do you ship outside Nepal?</p>
+              <p className={styles.answer}>Not at present. All delivery addresses must be inside Nepal.</p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>The shipping cost changed when I added an item.</p>
+              <p className={styles.answer}>
+                Shipping is recalculated against your basket total, so adding an item can take you over the free
+                threshold. The figure shown in your{" "}
+                <Link href="/cart" className={styles.inlineLink}>
+                  cart
+                </Link>{" "}
+                is the figure you pay — nothing is added later at checkout.
               </p>
             </div>
           </section>
