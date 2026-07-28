@@ -16,6 +16,7 @@ const SECTIONS = [
   { id: "delivery", label: "Delivery" },
   { id: "returns", label: "Returns" },
   { id: "payments", label: "Payment" },
+  { id: "orders", label: "Orders & tracking" },
 ];
 
 const CONDITION_BADGE: Record<Condition, string> = {
@@ -267,6 +268,54 @@ export default function HelpPage() {
               <p className={styles.answer}>
                 No. Payment is authorised on eSewa&rsquo;s own pages. We receive only a transaction reference, which is
                 shown on your order so you can match it against your eSewa statement.
+              </p>
+            </div>
+          </section>
+
+          {/* ----------------------------------------------------------- orders */}
+          <section id="orders" className={styles.section}>
+            <h2 className={styles.sectionTitle}>Orders &amp; tracking</h2>
+            <p className={styles.sectionSub}>What each status means.</p>
+
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>What it means</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdStrong}>Pending</td>
+                    <td>Order placed, payment not yet confirmed. Nothing has been dispatched.</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdStrong}>Paid</td>
+                    <td>Payment confirmed. Your order is queued for dispatch.</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdStrong}>Shipped</td>
+                    <td>Handed to the courier and on its way to you.</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdStrong}>Delivered</td>
+                    <td>Received. The returns window runs for 30 days from this point.</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdStrong}>Cancelled</td>
+                    <td>The order will not be fulfilled. Any payment taken is refunded.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Where do I find my order?</p>
+              <p className={styles.answer}>
+                Your order number looks like <span className={styles.mono}>TQ-48117</span> and appears on the
+                confirmation screen. Keep it — it is how we identify your order for returns, warranty and delivery
+                questions. You need to be signed in with the account that placed the order to view it.
               </p>
             </div>
           </section>
