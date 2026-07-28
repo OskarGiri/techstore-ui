@@ -32,10 +32,21 @@ export default function Footer() {
 
         <div className={styles.col}>
           <div className={styles.colTitle}>Customer Service</div>
-          <span className={styles.colLinkStatic}>Support</span>
-          <span className={styles.colLinkStatic}>Warranty Info</span>
-          <span className={styles.colLinkStatic}>Delivery Policy</span>
-          <span className={styles.colLinkStatic}>Contact</span>
+          <Link href="/help" className={styles.colLink}>
+            Support
+          </Link>
+          <Link href="/help#conditions" className={styles.colLink}>
+            Warranty Info
+          </Link>
+          <Link href="/help#delivery" className={styles.colLink}>
+            Delivery Policy
+          </Link>
+          <Link href="/help#returns" className={styles.colLink}>
+            Returns
+          </Link>
+          <Link href="/help#contact" className={styles.colLink}>
+            Contact
+          </Link>
         </div>
 
         <div className={styles.col}>
