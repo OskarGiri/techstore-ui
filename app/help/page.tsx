@@ -10,6 +10,15 @@ export const metadata: Metadata = {
   description: "Compatibility, conditions, delivery, returns, payment and order help for CoreVolt.",
 };
 
+// Contact details are placeholders until the store has real ones. They are kept
+// here rather than inline so there is one obvious place to change them.
+const CONTACT = {
+  email: "support@corevolt.example",
+  phone: "+977 —",
+  hours: "Sunday to Friday, 10:00–18:00 NPT",
+  address: "Kathmandu, Nepal",
+};
+
 const SECTIONS = [
   { id: "compatibility", label: "Will it fit?" },
   { id: "conditions", label: "Conditions & warranty" },
@@ -18,6 +27,7 @@ const SECTIONS = [
   { id: "payments", label: "Payment" },
   { id: "orders", label: "Orders & tracking" },
   { id: "account", label: "Your account" },
+  { id: "contact", label: "Contact us" },
 ];
 
 const CONDITION_BADGE: Record<Condition, string> = {
@@ -356,6 +366,38 @@ export default function HelpPage() {
             </div>
           </section>
 
+          {/* ---------------------------------------------------------- contact */}
+          <section id="contact" className={styles.section}>
+            <h2 className={styles.sectionTitle}>Contact us</h2>
+            <p className={styles.sectionSub}>
+              Include your order number if you have one — it makes everything faster.
+            </p>
+
+            <div className={styles.contactGrid}>
+              <div className={styles.contactCard}>
+                <div className={styles.contactLabel}>Email</div>
+                <div className={styles.contactValue}>{CONTACT.email}</div>
+                <div className={styles.contactNote}>We aim to reply within one working day.</div>
+              </div>
+              <div className={styles.contactCard}>
+                <div className={styles.contactLabel}>Phone</div>
+                <div className={styles.contactValue}>{CONTACT.phone}</div>
+                <div className={styles.contactNote}>{CONTACT.hours}</div>
+              </div>
+              <div className={styles.contactCard}>
+                <div className={styles.contactLabel}>Based in</div>
+                <div className={styles.contactValue}>{CONTACT.address}</div>
+                <div className={styles.contactNote}>Delivery across Nepal.</div>
+              </div>
+              <div className={styles.contactCard}>
+                <div className={styles.contactLabel}>Before you write</div>
+                <div className={styles.contactValue}>Have ready</div>
+                <div className={styles.contactNote}>
+                  Your order number, your laptop model, and the part number from the component you are replacing.
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </main>
