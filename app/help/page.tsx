@@ -17,6 +17,7 @@ const SECTIONS = [
   { id: "returns", label: "Returns" },
   { id: "payments", label: "Payment" },
   { id: "orders", label: "Orders & tracking" },
+  { id: "account", label: "Your account" },
 ];
 
 const CONDITION_BADGE: Record<Condition, string> = {
@@ -316,6 +317,41 @@ export default function HelpPage() {
                 Your order number looks like <span className={styles.mono}>TQ-48117</span> and appears on the
                 confirmation screen. Keep it — it is how we identify your order for returns, warranty and delivery
                 questions. You need to be signed in with the account that placed the order to view it.
+              </p>
+            </div>
+          </section>
+
+          {/* ---------------------------------------------------------- account */}
+          <section id="account" className={styles.section}>
+            <h2 className={styles.sectionTitle}>Your account</h2>
+            <p className={styles.sectionSub}>Signing in, and getting back in.</p>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Do I need an account to buy?</p>
+              <p className={styles.answer}>
+                You can browse and fill a basket without one, but you will be asked to sign in before the order is
+                placed so it can be tied to you for tracking, returns and warranty. Your basket is kept while you sign
+                in — you are returned to exactly where you left off.
+              </p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>I have forgotten my password.</p>
+              <p className={styles.answer}>
+                Use{" "}
+                <Link href="/forgot-password" className={styles.inlineLink}>
+                  forgotten password
+                </Link>
+                . We email a reset link that works once and expires after an hour. If it does not arrive, check your
+                spam folder before requesting another.
+              </p>
+            </div>
+
+            <div className={styles.qa}>
+              <p className={styles.question}>Can I change my delivery address after ordering?</p>
+              <p className={styles.answer}>
+                Contact us as soon as possible with your order number. Once an order is marked shipped the address is
+                fixed with the courier.
               </p>
             </div>
           </section>
